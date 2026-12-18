@@ -1,0 +1,35 @@
+<main class="shell">
+
+    
+    <header>
+        <div class="brand"><span class="mark">P</span><span>PKSF <b>IMPACT PORTAL</b></span></div>
+        <div class="profile"><span class="online"></span>Program Officer<span class="avatar">PO</span></div>
+    </header>
+
+
+    <section class="hero">
+        <div>
+            <p class="eyebrow">DECISION SUPPORT SYSTEM <span>•</span> PARTNER OPERATIONS</p>
+            <h1>Disbursement &amp; Impact</h1>
+            <p class="sub">Review partner reports and track approved funding across Bangladesh.</p>
+        </div>
+        <button class="primary" (click)="formOpen = true"><span>＋</span>Create report</button>
+    </section>
+
+    <app-report-summary [summaries]="summaries"></app-report-summary>
+
+
+    <app-reports-table
+        [reports]="reports" [loading]="loading" [page]="page" [size]="size"
+        [totalPages]="totalPages" [totalElements]="totalElements"
+        (filtersChange)="applyFilters($event)" (pageChange)="changePage($event)"
+        (workflowAction)="handleWorkflow($event)">
+    </app-reports-table>
+
+    <app-report-form [open]="formOpen" [partners]="partners"
+        (closed)="formOpen = false" (saved)="handleSaved()">
+    </app-report-form>
+
+    <div class="toast" *ngIf="message">{{ message }}</div>
+
+</main>

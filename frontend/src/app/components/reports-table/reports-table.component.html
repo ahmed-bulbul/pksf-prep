@@ -1,0 +1,36 @@
+<section class="reports">
+    <div class="section-title">
+        <div><h2>Partner reports</h2><p>Review submissions and manage reporting workflows.</p></div>
+        <span class="total-pill">{{ totalElements }} reports</span>
+    </div>
+    <div class="filters">
+        <label class="search">⌕<input placeholder="Search partners or code…" (input)="searchChanged($event)"></label>
+        <select (change)="divisionChanged($event)"><option value="">All divisions</option><option *ngFor="let d of divisions" [value]="d">{{ d }}</option></select>
+        <select (change)="statusChanged($event)"><option value="">All statuses</option><option *ngFor="let s of statuses" [value]="s">{{ s }}</option></select>
+        <span class="result-label">{{ totalElements }} results</span>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>PARTNER ORGANIZATION</th><th>DIVISION</th><th>FISCAL YEAR</th><th>SECTOR</th><th>BENEFICIARIES</th><th>AMOUNT (BDT)</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+            <tbody>
+                <tr *ngIf="loading"><td colspan="8" class="notice">Loading partner reports…</td></tr>
+                <tr *ngIf="!loading && !reports.length"><td colspan="8" class="notice">No reports match these filters.</td></tr>
+                <tr *ngFor="let report of reports">
+                    <td><b class="partner-name">{{ report.partnerName }}</b><small>{{ report.partnerCode }}</small></td>
+                    <td>{{ report.division }}</td><td>{{ report.fiscalYear }}</td><td>{{ report.sector }}</td>
+                    <td>{{ report.beneficiariesCount | number }}</td><td class="amount">{{ report.amountBdt | currency:'BDT':'symbol':'1.0-0' }}</td>
+                    <td><span class="badge" [ngClass]="report.status.toLowerCase()"><i></i>{{ report.status }}</span></td>
+                    <td class="actions">
+                        <button *ngIf="report.status === 'DRAFT'" class="act submit" (click)="workflowAction.emit({report,status:'SUBMITTED'})">Submit →</button>
+                        <ng-container *ngIf="report.status === 'SUBMITTED'"><button class="act approve" (click)="workflowAction.emit({report,status:'APPROVED'})">Approve</button><button class="act reject" (click)="reject(report)">Reject</button></ng-container>
+                        <span *ngIf="report.status === 'APPROVED' || report.status === 'REJECTED'" class="muted">—</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <footer class="table-footer">
+        <span>Showing {{ reports.length ? page * size + 1 : 0 }}–{{ page * size + reports.length }} of {{ totalElements }} reports</span>
+        <div class="pager"><button [disabled]="page === 0" (click)="pageChange.emit(page - 1)">← Previous</button><span>Page {{ page + 1 }} of {{ totalPages || 1 }}</span><button [disabled]="page + 1 >= totalPages" (click)="pageChange.emit(page + 1)">Next →</button></div>
+    </footer>
+</section>

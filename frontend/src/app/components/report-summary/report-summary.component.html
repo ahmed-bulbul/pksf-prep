@@ -1,0 +1,22 @@
+<section class="summary-head">
+    <div>
+        <h2>Division impact summary</h2>
+        <p>Approved disbursements · {{ totalBeneficiaries | number }} beneficiaries reached</p>
+    </div>
+    <span class="period">FY 2025–26 <span>⌄</span></span>
+</section>
+<section class="cards">
+    <article class="impact-card" *ngFor="let summary of summaries; let i = index">
+        <div class="card-top">
+            <span class="division">{{ summary.division }}</span>
+            <span class="card-icon">{{ icons[i % icons.length] }}</span>
+        </div>
+        <strong>{{ summary.totalAmountBdt | currency:'BDT':'symbol':'1.0-0' }}</strong>
+        <div class="metric">
+            <b>{{ summary.totalBeneficiariesCount | number }}</b> beneficiaries
+            <span class="approved">● Approved</span>
+        </div>
+        <div class="progress"><i [style.width.%]="progress(summary.totalAmountBdt)"></i></div>
+    </article>
+    <div class="summary-empty" *ngIf="!summaries.length">No approved impact data yet.</div>
+</section>
